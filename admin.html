@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Studio — Urmi's Approach</title>
+  <link rel="icon" type="image/jpeg" href="logo/547180677_1314727680556641_526998958960597023_n.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Top Admin Header -->
+  <header class="admin-header-bar">
+    <div class="container admin-top-inner">
+      <a href="index.html" class="brand-lockup">
+        <img src="logo/547180677_1314727680556641_526998958960597023_n.jpg" alt="Urmi's Approach Logo">
+        <div class="brand-text">
+          <span class="brand-name">Urmi's Approach</span>
+          <span class="brand-sub" data-i18n="adminBrandSub">Inventory &amp; Store Admin</span>
+        </div>
+      </a>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;">
+        <button type="button" class="lang-switch-btn" data-lang-switch aria-label="Switch language">
+          <span class="lang-opt active">EN</span><span class="lang-sep">/</span><span class="lang-opt">বাংলা</span>
+        </button>
+        <span id="db-mode-badge" class="mode-badge local" data-i18n="modeLocal">Local Preview Mode</span>
+        <a href="products.html" class="btn btn-outline btn-sm" data-i18n="viewProductsPage">View Products Page →</a>
+        <button id="sign-out-btn" class="btn btn-outline btn-sm" style="display:none;" data-i18n="signOut">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Authentication Gate -->
+  <main class="container">
+    <section id="auth-gate" class="auth-gate" style="display:none;">
+      <img class="auth-gate-logo" src="logo/547180677_1314727680556641_526998958960597023_n.jpg" alt="Urmi's Approach Logo">
+      <span class="eyebrow" data-i18n="authEyebrow">Store Owner Portal</span>
+      <h1 class="heading-serif" style="font-size:1.8rem;margin:0.55rem 0 0.45rem;" data-i18n="authTitle">Admin Studio Sign In</h1>
+      <p id="auth-subtitle" style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:1.25rem;"></p>
+
+      <form id="auth-form" class="form-grid">
+        <div class="field-group" id="email-field-wrap">
+          <label for="auth-email" data-i18n="authEmailLabel">Admin Email</label>
+          <input id="auth-email" type="email" placeholder="urmi@example.com">
+        </div>
+        <div class="field-group">
+          <label for="auth-password" id="auth-password-label" data-i18n="authPassLabel">Password</label>
+          <input id="auth-password" type="password" required data-i18n-placeholder="authPassPh" placeholder="Enter password">
+        </div>
+        <div id="auth-error" style="font-size:0.82rem;color:#b91c1c;display:none;"></div>
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width:100%;" data-i18n="authUnlockBtn">Unlock Admin Studio →</button>
+      </form>
+    </section>
+
+    <!-- Admin Dashboard Workspace -->
+    <section id="admin-workspace" class="admin-main" style="display:none;">
+      <!-- KPI Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiTotal">Total Products</div>
+          <div class="kpi-value" id="kpi-total">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiInStock">In Stock</div>
+          <div class="kpi-value" id="kpi-instock">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiFeatured">Featured on Landing</div>
+          <div class="kpi-value" id="kpi-featured">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiWaDesk">WhatsApp Order Desk</div>
+          <div class="kpi-value" id="kpi-wa" style="font-size:1.15rem;padding-top:0.35rem;">—</div>
+        </div>
+      </div>
+
+      <!-- Mobile Section Tabs (hidden on desktop) -->
+      <nav class="admin-mobile-tabs" aria-label="Admin Sections">
+        <button type="button" class="admin-tab-btn is-tab-active" data-admin-tab="inventory">
+          <span data-i18n="tabInventory">Inventory</span>
+          <span class="tab-count" id="tab-count-inv">0</span>
+        </button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="form" id="tab-btn-form">
+          <span data-i18n="tabAddProduct">+ Add Product</span>
+        </button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="settings">
+          <span data-i18n="tabSettings">Settings</span>
+        </button>
+      </nav>
+
+      <!-- Main Two-Column Studio -->
+      <div class="admin-workspace-grid">
+        <!-- Left: Add / Edit Product Form -->
+        <div class="admin-panel-card" data-tab-panel="form">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2 id="form-heading" data-i18n="formAddHeading">Add New Product</h2>
+            <button type="button" id="clear-form-btn" class="btn btn-outline btn-sm" data-i18n="clearBtn">Clear</button>
+          </div>
+          <p style="font-size:0.8rem;color:var(--ink-muted);" data-i18n="formSubDesc">
+            Upload a photo and fill in details. Changes update the live storefront immediately.
+          </p>
+
+          <form id="product-form" class="form-grid">
+            <input type="hidden" id="prod-id">
+
+            <div class="field-group">
+              <label for="prod-name" data-i18n="prodNameLabel">Product Name *</label>
+              <input id="prod-name" type="text" required data-i18n-placeholder="prodNamePh" placeholder="e.g., Madagascar Centella Ampoule">
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="prod-brand" data-i18n="prodBrandLabel">Brand</label>
+                <input id="prod-brand" type="text" data-i18n-placeholder="prodBrandPh" placeholder="e.g., SKIN1004">
+              </div>
+              <div class="field-group">
+                <label for="prod-category" data-i18n="prodCategoryLabel">Category *</label>
+                <select id="prod-category">
+                  <option value="Cleansers" data-i18n="cat_Cleansers">Cleansers</option>
+                  <option value="Serums" data-i18n="cat_Serums">Serums</option>
+                  <option value="Moisturizers" data-i18n="cat_Moisturizers">Moisturizers</option>
+                  <option value="Sunscreens" data-i18n="cat_Sunscreens">Sunscreens</option>
+                  <option value="Kits &amp; Sets" data-i18n="cat_Kits & Sets">Kits &amp; Sets</option>
+                  <option value="Hair &amp; Body" data-i18n="cat_Hair & Body">Hair &amp; Body</option>
+                  <option value="Fragrance &amp; Lip" data-i18n="cat_Fragrance & Lip">Fragrance &amp; Lip</option>
+                  <option value="Skincare" data-i18n="cat_Skincare">Other Skincare</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="prod-price" data-i18n="prodPriceLabel">Price *</label>
+                <input id="prod-price" type="number" min="0" step="1" required placeholder="1650">
+              </div>
+              <div class="field-group">
+                <label for="prod-compare" data-i18n="prodCompareLabel">Original Price (Optional)</label>
+                <input id="prod-compare" type="number" min="0" step="1" placeholder="1900">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="prod-size" data-i18n="prodSizeLabel">Size / Volume</label>
+                <input id="prod-size" type="text" data-i18n-placeholder="prodSizePh" placeholder="e.g., 50 ml">
+              </div>
+              <div class="field-group">
+                <label for="prod-concern" data-i18n="prodConcernLabel">Skin Concern / Tag</label>
+                <input id="prod-concern" type="text" data-i18n-placeholder="prodConcernPh" placeholder="e.g., Barrier Repair">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="prod-badge" data-i18n="prodBadgeLabel">Highlight Badge (Optional)</label>
+              <input id="prod-badge" type="text" data-i18n-placeholder="prodBadgePh" placeholder="e.g., Best Seller / New Arrival">
+            </div>
+
+            <div class="field-group">
+              <label for="prod-desc" data-i18n="prodDescLabel">Short Description</label>
+              <textarea id="prod-desc" rows="3" data-i18n-placeholder="prodDescPh" placeholder="Key ingredients, skin type suitability, and how it feels…"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label data-i18n="prodPhotoLabel">Product Photo *</label>
+              <div class="image-upload-box">
+                <img id="prod-img-preview" class="image-preview-thumb" src="logo/547180677_1314727680556641_526998958960597023_n.jpg" alt="Preview">
+                <div style="flex:1;display:flex;flex-direction:column;gap:0.45rem;min-width:0;">
+                  <input id="prod-image-file" type="file" accept="image/*" style="font-size:0.78rem;">
+                  <span id="upload-status" style="font-size:0.74rem;color:var(--ink-muted);" data-i18n="uploadHintDefault">Upload from device or paste an image URL below</span>
+                </div>
+              </div>
+              <input id="prod-image-url" type="text" required data-i18n-placeholder="prodImageUrlPh" placeholder="Image URL or path (auto-filled on upload)">
+            </div>
+
+            <label class="toggle-row">
+              <span><strong data-i18n="toggleFeaturedLabel">Feature on Landing Page</strong></span>
+              <input id="prod-featured" type="checkbox">
+            </label>
+
+            <label class="toggle-row">
+              <span><strong data-i18n="toggleInStockLabel">In Stock &amp; Visible to Customers</strong></span>
+              <input id="prod-instock" type="checkbox" checked>
+            </label>
+
+            <button type="submit" id="save-product-btn" class="btn btn-primary" style="width:100%;" data-i18n="saveProductBtn">
+              Save Product to Catalog
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Live Inventory Catalog -->
+        <div class="admin-right-col">
+          <div class="admin-panel-card is-tab-active" data-tab-panel="inventory">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+              <div>
+                <h2 data-i18n="invHeading">Catalog Inventory</h2>
+                <p style="font-size:0.8rem;color:var(--ink-muted);" data-i18n="invSubDesc">Manage uploaded items, toggle featured picks, or delete products.</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                <button type="button" id="export-json-btn" class="btn btn-outline btn-sm" data-i18n="exportJson">Export JSON</button>
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                  <span data-i18n="importJson">Import JSON</span>
+                  <input id="import-json-input" type="file" accept="application/json" style="display:none;">
+                </label>
+              </div>
+            </div>
+
+            <div class="inventory-toolbar">
+              <input id="admin-search" type="search" data-i18n-placeholder="adminSearchPh" placeholder="Search inventory by name, brand, or category…">
+              <select id="admin-cat-filter" class="sort-select" style="padding:0.5rem 0.9rem;">
+                <option value="All" data-i18n="allCategoriesOpt">All Categories</option>
+              </select>
+            </div>
+
+            <div id="inventory-list" class="inventory-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Store & WhatsApp Settings -->
+          <div class="admin-panel-card" data-tab-panel="settings">
+            <h2 data-i18n="settingsHeading">Store &amp; WhatsApp Settings</h2>
+            <p style="font-size:0.8rem;color:var(--ink-muted);margin-bottom:1rem;" data-i18n="settingsDesc">
+              Configure where customer order bills are sent on WhatsApp and set your currency &amp; delivery fee.
+            </p>
+            <form id="settings-form">
+              <div class="settings-grid">
+                <div class="field-group">
+                  <label for="set-business" data-i18n="setBusinessLabel">Business Name</label>
+                  <input id="set-business" type="text" required>
+                </div>
+                <div class="field-group">
+                  <label for="set-founder" data-i18n="setFounderLabel">Founder Name</label>
+                  <input id="set-founder" type="text" required>
+                </div>
+                <div class="field-group">
+                  <label for="set-whatsapp" data-i18n="setWaLabel">WhatsApp Number (with country code)</label>
+                  <input id="set-whatsapp" type="text" required placeholder="e.g., 8801706668642">
+                </div>
+                <div class="field-group">
+                  <label for="set-currency" data-i18n="setCurrencyLabel">Currency Symbol</label>
+                  <input id="set-currency" type="text" required placeholder="৳">
+                </div>
+                <div class="field-group">
+                  <label for="set-delivery" data-i18n="setDeliveryLabel">Delivery Fee</label>
+                  <input id="set-delivery" type="number" min="0" step="1" required>
+                </div>
+                <div class="field-group">
+                  <label for="set-free-threshold" data-i18n="setFreeThresholdLabel">Free Delivery Above (0 = none)</label>
+                  <input id="set-free-threshold" type="number" min="0" step="1" required>
+                </div>
+              </div>
+              <div style="margin-top:1rem;display:flex;justify-content:flex-end;">
+                <button type="submit" class="btn btn-whatsapp btn-sm" data-i18n="saveSettingsBtn">Save Store Settings</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/catalog-data.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products &amp; Order Bill — Urmi's Approach</title>
+  <meta name="description" content="Browse curated skincare products, filter by price, build your bill, and proceed directly to WhatsApp checkout.">
+  <link rel="icon" type="image/jpeg" href="logo/547180677_1314727680556641_526998958960597023_n.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-lockup">
+        <img src="logo/547180677_1314727680556641_526998958960597023_n.jpg" alt="Urmi's Approach Logo">
+        <div class="brand-text">
+          <span class="brand-name" data-brand-name>Urmi's Approach</span>
+          <span class="brand-sub" data-i18n="brandSub">Beauty &amp; Fashion</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" data-i18n="navHome">Home</a></li>
+        <li><a href="index.html#story" data-i18n="navAbout">About Us</a></li>
+        <li><a href="index.html#how-to-order" data-i18n="navHowToOrder">How to Order</a></li>
+        <li>
+          <a href="products.html" class="nav-products-pill active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span data-i18n="navShopProducts">Shop Products</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-switch-btn" data-lang-switch aria-label="Switch language">
+          <span class="lang-opt active">EN</span><span class="lang-sep">/</span><span class="lang-opt">বাংলা</span>
+        </button>
+        <button class="cart-trigger" id="open-bill-btn" aria-label="Open Order Bill">
+          <span data-i18n="navOrderBill">Order Bill</span>
+          <span class="cart-badge" data-cart-badge style="display:none;">0</span>
+        </button>
+        <button class="mobile-menu-btn" data-mobile-menu-btn aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Catalog Header -->
+    <section class="catalog-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html" data-i18n="breadcrumbHome">Home</a> / <span data-i18n="breadcrumbProducts">Products</span></div>
+        <div class="catalog-head-row">
+          <div>
+            <h1 class="heading-serif catalog-title" data-i18n-html="catalogTitleHtml">The Curated <em>Collection</em></h1>
+            <p class="catalog-subtitle" data-i18n="catalogSubtitle">
+              Filter by category or budget, build your transparent order bill, and send it straight to WhatsApp when ready.
+            </p>
+          </div>
+          <span class="pill-tag pill-sage" id="catalog-count-badge" data-i18n="loadingCatalog">Loading catalog…</span>
+        </div>
+
+        <!-- Search, Category & Price Filter Toolbar -->
+        <div class="filter-panel" aria-label="Product Filters">
+          <div class="filter-top-row">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input type="search" id="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Search by product name, brand, or skin concern…">
+            </div>
+            <select id="sort-select" class="sort-select" aria-label="Sort products">
+              <option value="featured" data-i18n="sortFeatured">Sort: Featured First</option>
+              <option value="price-asc" data-i18n="sortPriceAsc">Price: Low to High</option>
+              <option value="price-desc" data-i18n="sortPriceDesc">Price: High to Low</option>
+              <option value="newest" data-i18n="sortNewest">Newest Added</option>
+            </select>
+          </div>
+
+          <div class="category-pills" id="category-pills">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="price-filter-row">
+            <div class="price-inputs">
+              <strong style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);" data-i18n="priceRangeLabel">Price Range:</strong>
+              <input type="number" id="min-price-input" class="price-num-input" min="0" data-i18n-placeholder="minPlaceholder" placeholder="Min">
+              <span>–</span>
+              <input type="number" id="max-price-input" class="price-num-input" min="0" data-i18n-placeholder="maxPlaceholder" placeholder="Max">
+              <div class="price-slider-wrap">
+                <input type="range" id="max-price-slider" min="0" max="5000" step="50" value="5000" aria-label="Maximum price slider">
+                <span id="slider-readout" style="font-size:0.8rem;font-weight:600;color:var(--ink-secondary);">All</span>
+              </div>
+            </div>
+
+            <div class="budget-presets" id="budget-presets">
+              <button class="budget-chip active" data-min="" data-max="" data-i18n="allPrices">All Prices</button>
+              <button class="budget-chip" data-min="0" data-max="1000">Under 1,000</button>
+              <button class="budget-chip" data-min="1000" data-max="2000">1,000 – 2,000</button>
+              <button class="budget-chip" data-min="2000" data-max="">Above 2,000</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Grid Container -->
+    <section class="section-pad" style="padding-top:2rem;">
+      <div class="container">
+        <div id="products-grid-container">
+          <!-- Populated dynamically by js/products.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Sticky Bag Bar -->
+  <button class="mobile-bag-bar" id="mobile-bag-bar">
+    <span id="mobile-bag-summary">0 items in bill</span>
+    <strong data-i18n="mobileViewBill">View Bill &amp; Buy →</strong>
+  </button>
+
+  <!-- Slide-over Order Bill Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="bill-drawer" id="bill-drawer" aria-label="Your Order Bill">
+    <div class="drawer-header">
+      <div>
+        <h2 data-i18n="billTitle">Your Order Bill</h2>
+        <span style="font-size:0.76rem;color:var(--ink-muted);" id="drawer-item-count">0 items selected</span>
+      </div>
+      <button class="drawer-close" id="close-bill-btn" aria-label="Close Order Bill">✕</button>
+    </div>
+
+    <div class="drawer-body" id="drawer-body">
+      <!-- Dynamic cart items + customer details form -->
+    </div>
+
+    <div class="drawer-footer" id="drawer-footer">
+      <!-- Dynamic totals + Proceed to WhatsApp button -->
+    </div>
+  </aside>
+
+  <!-- Product Quick View Modal -->
+  <div class="qv-modal-backdrop" id="qv-modal-backdrop">
+    <div class="qv-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+      <button class="drawer-close" id="qv-close-btn" style="position:absolute;top:0.85rem;right:0.85rem;background:var(--bg-porcelain);z-index:2;" aria-label="Close quick view">✕</button>
+      <div class="qv-img">
+        <img id="qv-image" src="" alt="">
+      </div>
+      <div class="qv-content" id="qv-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-cta">
+        <div>
+          <span class="eyebrow" data-i18n="footerCtaProductsEyebrow">Need Help Choosing?</span>
+          <h3 class="heading-serif" style="font-size:1.65rem;margin-top:0.4rem;" data-i18n-html="footerCtaProductsTitleHtml">
+            Ask for skin-type guidance or order help <em>directly.</em>
+          </h3>
+        </div>
+        <div class="footer-cta-actions">
+          <a href="#" data-wa-contact class="btn btn-whatsapp btn-sm" data-i18n="footerBtnWa">WhatsApp Us</a>
+          <a href="https://www.facebook.com/dilaraurmi" data-fb-contact class="btn btn-outline btn-sm" data-i18n="footerBtnFb">Facebook Page</a>
+          <a href="tel:+8801706668642" data-call-contact class="btn btn-primary btn-sm" data-i18n="floatCall">Call Us</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-lockup" style="margin-bottom:0.9rem;">
+            <img src="logo/547180677_1314727680556641_526998958960597023_n.jpg" alt="Urmi's Approach Logo">
+            <div class="brand-text">
+              <span class="brand-name" data-brand-name>Urmi's Approach</span>
+              <span class="brand-sub" data-i18n="brandSub">Beauty &amp; Fashion</span>
+            </div>
+          </a>
+          <p style="font-size:0.86rem;color:var(--ink-secondary);max-width:320px;" data-i18n="footerMissionProducts">
+            Authentic skincare &amp; self-care essentials ordered directly with transparent billing.
+          </p>
+          <div class="footer-social-row">
+            <a href="#" data-wa-contact class="footer-social-pill" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2a9.97 9.97 0 0 0-8.57 15.08L2 22l5.07-1.33A9.97 9.97 0 1 0 12.03 2Zm5.82 14.12c-.25.7-1.42 1.34-1.97 1.41-.51.07-1.15.1-1.85-.12-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.25-5.01-4.45-.14-.2-1.2-1.59-1.2-3.04 0-1.44.75-2.15 1.02-2.44.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.18.29.78 1.29 1.67 2.08 1.15 1.02 2.11 1.34 2.41 1.49.3.15.47.12.64-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.12.07.7-.18 1.4Z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/dilaraurmi" data-fb-contact class="footer-social-pill" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46h1.6V4.95c-.28-.04-1.23-.12-2.34-.12-2.31 0-3.9 1.41-3.9 4v2.27H7.7v3h2.66v8h3.14Z"/></svg>
+            </a>
+            <a href="tel:+8801706668642" data-call-contact class="footer-social-pill" aria-label="Call Us">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerExplore">Navigation</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="navHome">Home</a></li>
+            <li><a href="index.html#story" data-i18n="navAbout">About Founder</a></li>
+            <li><a href="index.html#how-to-order" data-i18n="navHowToOrder">How to Order</a></li>
+            <li><a href="products.html" data-i18n="footerAllProducts">All Products</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerSupport">Order Support</h4>
+          <ul>
+            <li><a href="#" id="footer-open-bill" data-i18n="footerOpenBill">Open Order Bill</a></li>
+            <li><a href="#" data-wa-contact data-i18n="footerChatWa">Chat on WhatsApp</a></li>
+            <li><a href="admin.html" data-i18n="footerAdminStudio">Admin Studio</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerContactDetails">Contact Details</h4>
+          <ul>
+            <li class="footer-contact-item">
+              <span class="footer-contact-label" data-i18n="footerPhoneWa">Phone &amp; WhatsApp</span>
+              <a href="tel:+8801706668642" data-call-contact data-i18n="floatCall">Call Us</a>
+            </li>
+            <li class="footer-contact-item">
+              <span class="footer-contact-label" data-i18n="footerFacebook">Facebook</span>
+              <a href="https://www.facebook.com/dilaraurmi" data-fb-contact>facebook.com/dilaraurmi</a>
+            </li>
+            <li class="footer-contact-item">
+              <span class="footer-contact-label" data-i18n="footerStudio">Studio</span>
+              <span style="font-size:0.84rem;color:var(--ink-secondary);" data-studio-location>Dhaka, Bangladesh</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year-now"></span> <span data-brand-name>Urmi's Approach</span> — <span data-i18n="brandSub">Beauty &amp; Fashion</span>. <span data-i18n="footerRights">All rights reserved.</span></span>
+        <div class="footer-bottom-right">
+          <span data-i18n="footerTaglineProducts">WhatsApp Direct Ordering</span>
+          <a href="admin.html" class="admin-portal-link"><span data-i18n="footerAdminStudio">Admin Studio</span> →</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/catalog-data.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>
